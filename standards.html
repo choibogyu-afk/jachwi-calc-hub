@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>계산 기준 안내 — 자취생 머니노트 계산기 허브</title>
+  <meta
+    name="description"
+    content="자취생 머니노트 계산기 허브에 적용된 2026년 전월세 세액공제, 기준 중위소득, 청년월세·주거급여 한도, 최저시급 및 4대보험 요율 기준표입니다."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233182f6'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='32'%3E₩%3C/text%3E%3C/svg%3E"
+  />
+  <link
+    rel="stylesheet"
+    as="style"
+    crossorigin
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-row" style="margin-bottom: 0;">
+        <a href="./index.html" class="brand-link">
+          <span class="brand-mark" aria-hidden="true">₩</span>
+          <span class="brand-title">자취생 머니노트</span>
+        </a>
+        <span class="year-badge"><span data-doc="year">2026</span> 기준</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-container">
+    <a href="./index.html" class="back-link">← 계산기 허브로 돌아가기</a>
+
+    <article class="doc-card">
+      <h1>계산 기준 안내 (<span data-doc="year">2026</span>년 적용)</h1>
+      <p class="doc-meta">
+        기준 설정 파일: <code>config.js</code> · 최종 점검일: <span data-doc="updated">2026-01-01</span>
+      </p>
+
+      <p>
+        아래 표는 현재 본 사이트의 3가지 계산기에 실시간으로 적용되고 있는 모든 기준 수치와 계산 공식입니다.
+        법령·고시가 변경될 때마다 중앙 설정(<code>config.js</code>)을 업데이트하여 투명하게 공개합니다.
+      </p>
+
+      <h2>1. 전세 vs 월세 실제 손익 비교 기준</h2>
+      <div class="standards-table-wrap">
+        <table class="standards-table">
+          <thead>
+            <tr>
+              <th>항목</th>
+              <th>적용 기준값</th>
+              <th>비고</th>
+            </tr>
+          </thead>
+          <tbody id="std-table-jw"></tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>전세 월 실질비용</strong> = (전세대출금 × 대출금리 ÷ 12) + (자기자본 × 기회비용이율 ÷ 12) + 월 관리비</li>
+        <li><strong>월세 월 실질비용</strong> = 월세 + (월세보증금 × 기회비용이율 ÷ 12) + 월 관리비 − (연간 세액공제 ÷ 12)</li>
+        <li><strong>환산 전월세 전환율</strong> = (월세 × 12) ÷ (전세보증금 − 월세보증금) × 100</li>
+      </ul>
+
+      <h2>2. 청년월세 · 주거급여 자가진단 기준</h2>
+      <div class="standards-table-wrap">
+        <table class="standards-table">
+          <thead>
+            <tr>
+              <th>항목</th>
+              <th>적용 기준값</th>
+              <th>비고</th>
+            </tr>
+          </thead>
+          <tbody id="std-table-hs"></tbody>
+        </table>
+      </div>
+
+      <h2>3. 알바 주휴수당 · 실수령액 계산 기준</h2>
+      <div class="standards-table-wrap">
+        <table class="standards-table">
+          <thead>
+            <tr>
+              <th>항목</th>
+              <th>적용 기준값</th>
+              <th>비고</th>
+            </tr>
+          </thead>
+          <tbody id="std-table-pt"></tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>주휴수당(주)</strong> = (min(주간 소정근로시간, 40) ÷ 40) × 8 × 시급 (단, 주 15시간 이상·개근 시)</li>
+        <li><strong>월 급여 환산</strong> = 주급 × 평균 주수(4.345주 = 365 ÷ 7 ÷ 12)</li>
+      </ul>
+
+      <div class="info-callout">
+        <strong>안내:</strong> 정부 부처의 연도별 확정 고시 및 개별 사업장·지자체 세부 기준에 따라 일부 요율이나
+        소득인정액 계산 방식이 다를 수 있습니다. 최종 신청 전 국세청·국토교통부·보건복지부·고용노동부 공식 안내를 확인하세요.
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-links">
+        <a href="./index.html">계산기 홈</a>
+        <a href="./guide.html">이용안내</a>
+        <a href="./standards.html">계산 기준 안내</a>
+        <a href="./privacy.html">개인정보처리방침</a>
+      </div>
+      <p class="footer-notice">© <span data-doc="year">2026</span> 자취생 머니노트. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="./config.js"></script>
+  <script>
+    (function () {
+      const cfg = window.MONEYNOTE_CONFIG;
+      if (!cfg) return;
+      const fmt = (n) => Math.round(n).toLocaleString("ko-KR");
+
+      document.querySelectorAll('[data-doc="year"]').forEach((e) => (e.textContent = cfg.site.referenceYear));
+      document.querySelectorAll('[data-doc="updated"]').forEach((e) => (e.textContent = cfg.site.lastUpdated));
+
+      const row = (k, v, n) => `<tr><td>${k}</td><td class="num">${v}</td><td>${n}</td></tr>`;
+
+      // 1. JW
+      const jw = cfg.jeonseWolse;
+      const rtc = jw.rentTaxCredit;
+      const legalConv = (jw.legalConversionRate.bokBaseRate + jw.legalConversionRate.spreadRate).toFixed(2);
+      document.getElementById("std-table-jw").innerHTML = [
+        row("월세 세액공제 연간 한도", `${fmt(rtc.annualLimitWon / 10000)}만 원`, "순수 월세(차임) 기준, 관리비 제외"),
+        row("세액공제율 (저소득 구간)", `${(rtc.tiers.low.rate * 100).toFixed(0)}%`, `총급여 ${fmt(rtc.tiers.low.maxSalaryWon / 10000)}만 원 이하`),
+        row("세액공제율 (일반 구간)", `${(rtc.tiers.mid.rate * 100).toFixed(0)}%`, `총급여 ${fmt(rtc.tiers.mid.maxSalaryWon / 10000)}만 원 이하`),
+        row("지방소득세 추가 환급 배수", `${rtc.localIncomeTaxMultiplier}배`, "선택 시 국세의 10% 추가 절감 반영"),
+        row("주택 규모 / 기준시가 요건", `${rtc.maxHouseAreaSqm}㎡ 이하 또는 ${rtc.maxStandardPriceWon / 100000000}억 이하`, "무주택 세대주·전입신고 필수"),
+        row("법정 전월세 전환율 참고치", `연 ${legalConv}%`, `기준금리 ${jw.legalConversionRate.bokBaseRate}% + 가산 ${jw.legalConversionRate.spreadRate}%p`),
+      ].join("");
+
+      // 2. HS
+      const hs = cfg.housingSupport;
+      const med1 = hs.medianIncomeMonthlyWon[1];
+      const ym = hs.youthMonthlyRent;
+      const hb = hs.housingBenefit;
+      document.getElementById("std-table-hs").innerHTML = [
+        row("1인 가구 기준 중위소득 (100%)", `월 ${fmt(med1)}원`, "보건복지부 고시 기준"),
+        row("청년월세 연령 / 지원한도", `만 ${ym.minAge}~${ym.maxAge}세 · 월 최대 ${fmt(ym.maxMonthlySupportWon / 10000)}만 원`, `최대 ${ym.maxMonths}개월`),
+        row("청년월세 소득 기준 (중위 60%)", `월 ${fmt(med1 * ym.youthMedianIncomeRatio)}원 이하`, `청년가구 재산 ${(ym.youthAssetLimitWon / 100000000).toFixed(2)}억 이하`),
+        row("청년월세 주택 기준", `보증금 ${fmt(ym.maxDepositWon / 10000)}만 · 월세 ${fmt(ym.maxMonthlyRentWon / 10000)}만 이하`, `월세 초과 시 환산율 ${(ym.rentConversionRate * 100).toFixed(1)}% 적용 합계 ${fmt(ym.maxCombinedMonthlyWon / 10000)}만 이하`),
+        row("주거급여 소득 기준 (중위 48%)", `월 ${fmt(med1 * hb.medianIncomeRatio)}원 이하`, "소득인정액 기준"),
+        row("주거급여 1인 기준임대료 (1~4급지)", `${fmt(hb.standardRent1PersonWon.tier1.amount)} / ${fmt(hb.standardRent1PersonWon.tier2.amount)} / ${fmt(hb.standardRent1PersonWon.tier3.amount)} / ${fmt(hb.standardRent1PersonWon.tier4.amount)}원`, "서울 / 경기·인천 / 광역시·세종 / 그 외"),
+      ].join("");
+
+      // 3. PT
+      const pt = cfg.partTimePay;
+      const fi = pt.deductions.fourInsurance;
+      const fl = pt.deductions.freelance;
+      document.getElementById("std-table-pt").innerHTML = [
+        row(`${cfg.site.referenceYear} 최저시급`, `${fmt(pt.minimumWageWon)}원`, "고용노동부 고시 기준"),
+        row("주휴수당 발생 조건", `주 ${pt.weeklyHolidayMinHours}시간 이상`, `주 ${pt.weeklyHolidayMaxHours}시간(주휴 8시간) 상한`),
+        row("월 환산 평균 주수", `${pt.weeksPerMonth}주`, "365일 ÷ 7일 ÷ 12개월"),
+        row("3.3% 사업소득세 공제", `${((fl.incomeTaxRate + fl.localIncomeTaxRate) * 100).toFixed(1)}%`, `소득세 ${(fl.incomeTaxRate * 100).toFixed(1)}% + 지방소득세 ${(fl.localIncomeTaxRate * 100).toFixed(1)}%`),
+        row("국민연금 (근로자 부담)", `${(fi.nationalPensionRate * 100).toFixed(2)}%`, "4대보험 선택 시 적용"),
+        row("건강보험 (근로자 부담)", `${(fi.healthInsuranceRate * 100).toFixed(3)}%`, "4대보험 선택 시 적용"),
+        row("장기요양보험", `건강보험료의 ${(fi.longTermCareOfHealthRate * 100).toFixed(2)}%`, "건강보험료에 연동 부과"),
+        row("고용보험 (근로자 부담)", `${(fi.employmentInsuranceRate * 100).toFixed(1)}%`, "4대보험 선택 시 적용"),
+      ].join("");
+    })();
+  </script>
+</body>
+</html>

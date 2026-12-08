@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://choibogyu-afk.github.io/jachwi-calc-hub/sitemap.xml
