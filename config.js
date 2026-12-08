@@ -14,7 +14,7 @@ window.MONEYNOTE_CONFIG = {
     referenceYear: 2026,
     lastUpdated: "2026-12-08",
     /** 배포 후 실제 운영 이메일·도메인으로 변경해 주세요 */
-    contactEmail: "contact@jachwi-moneynote.example",
+    contactEmail: "choibogyu0127@gmail.com",
     domainUrl: "https://choibogyu-afk.github.io/jachwi-calc-hub",
   },
 
