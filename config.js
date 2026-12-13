@@ -2,17 +2,21 @@
  * 자취생 머니노트 계산기 허브 — 통합 기준 수치 설정 파일 (config.js)
  * ------------------------------------------------------------------
  * 2026년 최신 법령·고시 수치를 한 곳에서 관리하도록 분리되어 있습니다.
- * 아래 숫자만 수정하면 3가지 계산기와 '계산 기준 안내(standards.html)' 페이지에
- * 모든 수치와 안내 문구가 자동으로 반영됩니다.
+ * 아래 숫자만 수정하면 5가지 계산기의 화면 기본값·프리셋과
+ * '계산 기준 안내(standards.html)' 페이지의 안내 문구가 자동으로 반영됩니다.
+ *
+ * ※ 4·5번째 계산기(중개보수·월세 세액공제)의 법정 요율·구간·한도는
+ *    단위 테스트(tests/calc.test.js)로 검증하는 순수 계산 엔진 calc.js 에 있습니다.
+ *    법령이 바뀌면 calc.js 의 표를 고치고 `node tests/calc.test.js` 로 검증하세요.
  */
 
 window.MONEYNOTE_CONFIG = {
   site: {
     brandName: "자취생 머니노트",
     hubTitle: "자취생 머니노트 계산기 허브",
-    tagline: "전월세·월세지원·알바 주휴수당까지, 자취 필수 돈 계산을 3초 만에",
+    tagline: "전월세·중개보수·월세 세액공제·알바 주휴수당까지, 자취 필수 돈 계산을 3초 만에",
     referenceYear: 2026,
-    lastUpdated: "2026-12-08",
+    lastUpdated: "2026-12-14",
     /** 배포 후 실제 운영 이메일·도메인으로 변경해 주세요 */
     contactEmail: "choibogyu0127@gmail.com",
     domainUrl: "https://choibogyu-afk.github.io/jachwi-calc-hub",
@@ -208,4 +212,109 @@ window.MONEYNOTE_CONFIG = {
       { label: "주 40시간 (풀타임)", dailyHours: 8, workDaysPerWeek: 5 },
     ],
   },
+
+  /**
+   * 4. 부동산 중개보수(복비) 계산기 — 화면 기본값·프리셋
+   *    법정 상한요율·한도액·부가세율은 calc.js (MONEYNOTE_CALC) 에 있습니다.
+   */
+  brokerFee: {
+    legalBasis:
+      "공인중개사법 시행규칙 제20조·별표 1(주택)·별표 2(오피스텔) / 공인중개사법 제32조",
+    /** 지방자치단체 조례로 요율한도를 낮출 수 있음 — 시·도 조례 확인 안내용 */
+    note: "상한요율·한도액은 넘을 수 없는 최대치이며, 실제 금액은 이 범위 안에서 협의로 정합니다. 시·도 조례로 요율한도가 더 낮을 수 있습니다.",
+    defaults: {
+      dealType: "wolse", // 'sale' | 'jeonse' | 'wolse'
+      target: "house", // 'house' | 'officetel'
+      priceMan: 45000, // 매매가 (만 원)
+      depositMan: 1000, // 보증금 (만 원)
+      rentMan: 60, // 월세 (만 원)
+      vatMode: "general", // 'general'(10%) | 'simplified'(4%) | 'none'
+    },
+    presets: [
+      { label: "월세 1,000/60 원룸", dealType: "wolse", target: "house", depositMan: 1000, rentMan: 60 },
+      { label: "전세 3억", dealType: "jeonse", target: "house", depositMan: 30000 },
+      { label: "매매 4억 5천", dealType: "sale", target: "house", priceMan: 45000 },
+      { label: "오피스텔 월세 1,000/70", dealType: "wolse", target: "officetel", depositMan: 1000, rentMan: 70 },
+    ],
+  },
+
+  /**
+   * 5. 월세 세액공제 환급액 계산기 — 화면 기본값·프리셋
+   *    공제율·한도·소득 기준은 calc.js (MONEYNOTE_CALC.RENT_CREDIT) 에 있습니다.
+   */
+  rentCredit: {
+    legalBasis: "조세특례제한법 제95조의2·시행령 제95조 (2025. 12. 23. 개정, 2026년 과세기간 적용)",
+    note: "2026년 과세기간(2026년에 낸 월세)부터 세대주와 주소를 달리하는 배우자도 각자 공제를 받을 수 있고, 두 사람 월세 합계 1,000만 원이 한도입니다.",
+    defaults: {
+      salaryMan: 4500, // 총급여 (만 원)
+      otherIncomeBand: "none", // 'none' | 'mid' | 'high'
+      monthlyRentMan: 65, // 월세 (만 원)
+      months: 12, // 그해 지급 개월 수
+      includeLocalTax: true, // 지방소득세 10% 반영
+      noHouse: true,
+      addressMatch: true,
+      houseQualified: true,
+      worker: true,
+    },
+    salaryChips: [3000, 4500, 5500, 6500, 8500],
+    presets: [
+      { label: "사회초년생 3,000만", salaryMan: 3000 },
+      { label: "5,500만 경계", salaryMan: 5500 },
+      { label: "8,000만 경계", salaryMan: 8000 },
+      { label: "8,500만 (대상 아님)", salaryMan: 8500 },
+    ],
+  },
+
+  /** 계산 기준 안내(standards.html) 하단에 표시할 근거 법령·출처 링크 */
+  sources: [
+    {
+      id: "broker",
+      title: "공인중개사법 시행규칙 제20조 및 별표 1·별표 2 (주택·오피스텔 중개보수 상한요율)",
+      publisher: "국가법령정보센터",
+      url: "https://www.law.go.kr/법령/공인중개사법 시행규칙",
+      note: "주택 별표 1은 2021. 10. 19. 신설되어 현행 유지, 오피스텔 별표 2는 2026. 8. 28. 시행 개정 반영",
+    },
+    {
+      id: "broker-vat",
+      title: "부가가치세법 제40조·제61조 (일반과세자 10%, 간이과세자 부가율 20% → 4%)",
+      publisher: "국가법령정보센터",
+      url: "https://www.law.go.kr/법령/부가가치세법",
+      note: "간이과세자 부가세율은 업종별 부가율에 따라 달라질 수 있어 계산기에서는 4% 참고치로 안내",
+    },
+    {
+      id: "rent-credit",
+      title: "조세특례제한법 제95조의2 (월세액에 대한 세액공제)",
+      publisher: "국가법령정보센터",
+      url: "https://www.law.go.kr/법령/조세특례제한법",
+      note: "2025. 12. 23. 개정 — 2026년 과세기간부터 배우자 추가 공제 신설, 총급여 5,500만 이하 17%·8,000만 이하 15%, 연 1,000만 원 한도",
+    },
+    {
+      id: "rent-credit-nts",
+      title: "국세청 연말정산 안내 — 월세액 세액공제 요건과 구비서류",
+      publisher: "국세청",
+      url: "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239025",
+      note: "무주택 세대주·전입신고 주소 일치·국민주택규모(85㎡) 또는 기준시가 4억 원 이하 요건",
+    },
+    {
+      id: "minwage",
+      title: "2026년 적용 최저임금 고시 (고용노동부 고시 제2025-47호)",
+      publisher: "최저임금위원회",
+      url: "https://www.minimumwage.go.kr/",
+      note: "2026년 시간급 10,320원 (월 209시간 환산 2,156,880원)",
+    },
+    {
+      id: "median",
+      title: "2026년 기준 중위소득 고시 (보건복지부 고시 제2025-135호)",
+      publisher: "보건복지부",
+      url: "https://www.mohw.go.kr/menu.es?mid=a10708010900",
+      note: "1인 가구 2,564,238원 / 2인 4,199,292원 / 3인 5,359,036원 / 4인 6,494,738원",
+    },
+    {
+      id: "bok",
+      title: "한국은행 기준금리 (2026. 11. 26. 연 3.25%)",
+      publisher: "한국은행",
+      url: "https://www.bok.or.kr/portal/singl/baseRate/list.do?menuNo=200676",
+      note: "법정 전월세 전환율 참고치 = 기준금리 + 2.0%p",
+    },
+  ],
 };

@@ -3,22 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>자취생 머니노트 계산기 허브 — 전세 vs 월세 · 청년월세 · 알바 주휴수당</title>
+  <title>자취생 머니노트 계산기 허브 — 전세 vs 월세 · 청년월세 · 알바 주휴 · 중개보수 · 월세 세액공제</title>
   <meta
     name="description"
-    content="자취생 필수 돈 계산기 3종을 한곳에서! 전세 vs 월세 실제 손익 비교기, 청년월세·주거급여 3초 자가진단기, 알바 주휴수당·실수령액 계산기를 모바일에서 간편하게 이용해 보세요."
+    content="자취생 필수 돈 계산기 5종을 한곳에서! 전세 vs 월세 실제 손익 비교, 청년월세·주거급여 자가진단, 알바 주휴수당·실수령액, 부동산 중개보수(복비) 상한, 월세 세액공제 환급액까지 2026년 법령 기준으로 모바일에서 3초 만에 계산하세요."
+  />
+  <meta
+    name="keywords"
+    content="중개보수 계산기, 복비 계산기, 부동산 중개수수료, 월세 복비, 전세 복비, 매매 중개보수, 환산보증금, 오피스텔 중개보수, 월세 세액공제, 월세 세액공제 계산기, 연말정산 월세, 월세 환급금, 전세 vs 월세, 청년월세, 주거급여, 주휴수당 계산기, 알바 실수령액, 2026 최저시급"
   />
   <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://choibogyu-afk.github.io/jachwi-calc-hub/" />
   <meta name="theme-color" content="#3182f6" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:site_name" content="자취생 머니노트" />
-  <meta property="og:title" content="자취생 머니노트 계산기 허브" />
+  <meta property="og:title" content="자취생 머니노트 계산기 허브 — 중개보수·월세 세액공제까지 5종" />
+  <meta property="og:url" content="https://choibogyu-afk.github.io/jachwi-calc-hub/" />
   <meta
     property="og:description"
-    content="전세 vs 월세 손익 비교, 청년월세·주거급여 자가진단, 알바 주휴수당·실수령액까지 3초 만에 계산하세요."
+    content="전세 vs 월세 손익 비교, 청년월세·주거급여 자가진단, 알바 주휴수당·실수령액, 부동산 중개보수 상한, 월세 세액공제 환급액을 3초 만에 계산하세요."
   />
 
   <!-- Inline SVG Favicon -->
@@ -43,15 +49,72 @@
       "@context": "https://schema.org",
       "@type": "WebApplication",
       "name": "자취생 머니노트 계산기 허브",
+      "url": "https://choibogyu-afk.github.io/jachwi-calc-hub/",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "All",
       "inLanguage": "ko-KR",
-      "description": "전세 vs 월세 실제 손익 비교, 청년월세 및 주거급여 자가진단, 알바 주휴수당 및 실수령액 계산을 제공하는 무료 자취 금융 계산기 허브입니다.",
+      "description": "전세 vs 월세 실제 손익 비교, 청년월세 및 주거급여 자가진단, 알바 주휴수당 및 실수령액, 부동산 중개보수 상한, 월세 세액공제 환급액을 제공하는 무료 자취 금융 계산기 허브입니다.",
       "offers": {
         "@type": "Offer",
         "price": "0",
         "priceCurrency": "KRW"
       }
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "중개보수(복비)는 법으로 정해진 금액인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "법으로 정해진 것은 상한요율과 한도액입니다. 공인중개사법 시행규칙 별표 1·2의 상한을 넘길 수 없고, 실제 금액은 그 범위 안에서 의뢰인과 개업공인중개사가 협의해 정합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "월세 계약의 중개보수는 어떤 금액에 요율을 곱하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "보증금 + (월세 × 100)으로 환산한 금액에 요율을 곱합니다. 다만 이 합계가 5천만 원 미만이면 보증금 + (월세 × 70)으로 다시 계산합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "중개보수에 부가세 10%를 더 내야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "일반과세자인 중개사무소는 상한 중개보수에 부가세 10%를 별도로 청구할 수 있습니다. 간이과세자는 4% 수준이고, 현금영수증·세금계산서를 발급하지 않으면 부가세를 청구하지 않는 경우도 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "오피스텔 중개보수도 주택 요율과 같나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 전용면적 85㎡ 이하이면서 전용 부엌, 전용수세식 화장실, 목욕시설을 갖춘 오피스텔은 별표 2가 적용되어 매매 0.5%, 임대차 0.4%가 상한입니다. 요건을 갖추지 못하면 거래금액의 0.9% 이내에서 협의합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "월세 세액공제는 얼마까지 돌려받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "연간 월세액 중 1,000만 원까지 공제 대상이며, 총급여 5,500만 원 이하(종합소득금액 4,500만 원 이하)는 17%, 총급여 8,000만 원 이하(종합소득금액 7,000만 원 이하)는 15%를 세액공제받습니다. 최대 170만 원(지방소득세 포함 187만 원)입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "월세 세액공제에서 관리비와 월세 지원금도 공제되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "관리비는 공제 대상이 아니며 임대차계약서에 적힌 월세(차임)만 해당합니다. 국가나 지방자치단체가 지원한 월세 상당액도 공제 대상에서 제외됩니다."
+          }
+        }
+      ]
     }
   </script>
 </head>
@@ -79,7 +142,7 @@
           aria-controls="panel-jeonse"
           data-tab="jeonse"
         >
-          전세 vs 월세
+          전세·월세
         </button>
         <button
           type="button"
@@ -90,7 +153,7 @@
           aria-controls="panel-support"
           data-tab="support"
         >
-          월세·주거급여
+          월세지원
         </button>
         <button
           type="button"
@@ -101,7 +164,29 @@
           aria-controls="panel-alba"
           data-tab="alba"
         >
-          알바 주휴·실수령
+          알바급여
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          id="tab-broker"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-broker"
+          data-tab="broker"
+        >
+          중개보수
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          id="tab-rentcredit"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-rentcredit"
+          data-tab="rentcredit"
+        >
+          월세공제
         </button>
       </nav>
     </div>
@@ -841,6 +926,590 @@
         </article>
       </div>
     </section>
+
+    <!-- ====================================================================
+         PANEL 4: 부동산 중개보수(복비) 상한 계산기
+         ==================================================================== -->
+    <section
+      id="panel-broker"
+      class="tool-panel"
+      role="tabpanel"
+      aria-labelledby="tab-broker"
+    >
+      <div class="hero-banner">
+        <span class="hero-eyebrow">도구 4 · 계약 전 필수 확인</span>
+        <h1 class="hero-title">부동산 중개보수(복비) 계산기</h1>
+        <p class="hero-desc">
+          매매·전세·월세 거래금액에 따른 법정 상한요율과 한도액, 부가세까지 한 번에 계산합니다. 2026년 현행 공인중개사법 시행규칙 별표 1·2 기준입니다.
+        </p>
+      </div>
+
+      <div class="calc-layout">
+        <!-- Input Card -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">거래 조건 입력</h2>
+              <p class="card-subtitle">자주 쓰는 조건을 누르거나 직접 입력하세요</p>
+            </div>
+          </div>
+
+          <div class="chip-row" id="bf-presets" aria-label="빠른 조건 프리셋"></div>
+
+          <div class="group-label">
+            <span>① 거래 종류</span>
+            <span class="group-tag blue" id="bf-deal-label">월세(임대차) 계약</span>
+          </div>
+          <div class="segment-group" id="bf-deal-group" role="radiogroup" aria-label="거래 종류">
+            <button type="button" class="segment-option" data-value="sale" aria-pressed="false">
+              매매<br /><strong>매매가 기준</strong>
+            </button>
+            <button type="button" class="segment-option" data-value="jeonse" aria-pressed="false">
+              전세<br /><strong>보증금 기준</strong>
+            </button>
+            <button type="button" class="segment-option is-selected" data-value="wolse" aria-pressed="true">
+              월세<br /><strong>환산보증금</strong>
+            </button>
+          </div>
+
+          <div class="section-divider"></div>
+
+          <div class="group-label"><span>② 중개 대상</span></div>
+          <div class="segment-group cols-2" id="bf-target-group" role="radiogroup" aria-label="중개 대상">
+            <button type="button" class="segment-option is-selected" data-value="house" aria-pressed="true">
+              주택·아파트·원룸<br /><strong>별표 1</strong>
+            </button>
+            <button type="button" class="segment-option" data-value="officetel" aria-pressed="false">
+              오피스텔 85㎡ 이하<br /><strong>별표 2</strong>
+            </button>
+          </div>
+          <p class="field-hint">
+            오피스텔은 전용 85㎡ 이하이면서 전용 부엌·수세식 화장실·목욕시설을 갖춘 경우에만 별표 2 요율(매매 0.5%·임대차 0.4%)이 적용됩니다.
+          </p>
+
+          <div class="section-divider"></div>
+
+          <div class="group-label"><span>③ 거래 금액</span></div>
+          <div class="field-grid single" id="bf-field-sale" hidden>
+            <div class="field">
+              <label for="bf-price">매매가</label>
+              <div class="input-wrap">
+                <input type="number" id="bf-price" inputmode="numeric" min="0" step="100" value="45000" />
+                <span class="input-unit">만 원</span>
+              </div>
+            </div>
+          </div>
+          <div class="field-grid single" id="bf-field-jeonse" hidden>
+            <div class="field">
+              <label for="bf-jeonse-deposit">전세 보증금</label>
+              <div class="input-wrap">
+                <input type="number" id="bf-jeonse-deposit" inputmode="numeric" min="0" step="100" value="30000" />
+                <span class="input-unit">만 원</span>
+              </div>
+            </div>
+          </div>
+          <div class="field-grid" id="bf-field-wolse">
+            <div class="field">
+              <label for="bf-wolse-deposit">월세 보증금</label>
+              <div class="input-wrap">
+                <input type="number" id="bf-wolse-deposit" inputmode="numeric" min="0" step="100" value="1000" />
+                <span class="input-unit">만 원</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="bf-wolse-rent">월세(차임)</label>
+              <div class="input-wrap">
+                <input type="number" id="bf-wolse-rent" inputmode="numeric" min="0" step="1" value="60" />
+                <span class="input-unit">만 원</span>
+              </div>
+            </div>
+          </div>
+          <p class="field-hint">
+            월세 거래금액 = 보증금 + (월세 × 100). 이 합계가 5천만 원 미만이면 보증금 + (월세 × 70)으로 다시 계산합니다.
+          </p>
+
+          <div class="section-divider"></div>
+
+          <div class="group-label"><span>④ 부가세</span></div>
+          <div class="segment-group" id="bf-vat-group" role="radiogroup" aria-label="부가세 과세 유형">
+            <button type="button" class="segment-option is-selected" data-value="general" aria-pressed="true">
+              일반과세자<br /><strong>10%</strong>
+            </button>
+            <button type="button" class="segment-option" data-value="simplified" aria-pressed="false">
+              간이과세자<br /><strong>4%</strong>
+            </button>
+            <button type="button" class="segment-option" data-value="none" aria-pressed="false">
+              미청구<br /><strong>0%</strong>
+            </button>
+          </div>
+
+          <button type="button" class="btn-primary" id="btn-calc-bf">
+            상한 중개보수 계산하기
+          </button>
+        </div>
+
+        <!-- Result Card -->
+        <div class="result-card" id="bf-result-card" aria-live="polite">
+          <div class="result-highlight" id="bf-highlight">
+            <span class="result-badge" id="bf-badge">월세 · 상한요율 0.4%</span>
+            <p class="result-headline" id="bf-headline">상한 중개보수 <strong>0원</strong></p>
+            <p class="result-subline" id="bf-subline">부가세 포함 총 0원</p>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-label">거래금액 (환산)</div>
+              <div class="kpi-value" id="bf-kpi-deal">-</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">적용 상한요율</div>
+              <div class="kpi-value" id="bf-kpi-rate">-</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">한도액</div>
+              <div class="kpi-value" id="bf-kpi-cap">-</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">부가세</div>
+              <div class="kpi-value" id="bf-kpi-vat">-</div>
+            </div>
+          </div>
+
+          <div class="section-divider"></div>
+
+          <div class="group-label"><span>계산 상세</span></div>
+          <ul class="breakdown-list" id="bf-breakdown"></ul>
+
+          <div class="info-callout" id="bf-callout"></div>
+
+          <button type="button" class="btn-secondary" id="btn-copy-bf">
+            중개보수 계산 결과 복사하기
+          </button>
+        </div>
+      </div>
+
+      <!-- Editorial Summary & FAQ (AdSense Content Quality) -->
+      <div class="editorial-section">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">부동산 중개보수 제도 핵심 요약</h2>
+              <p class="card-subtitle">상한요율표를 읽는 순서와 계약 전에 확인할 숫자</p>
+            </div>
+          </div>
+
+          <div class="standards-table-wrap">
+            <table class="standards-table">
+              <caption class="table-caption">
+                주택 중개보수 상한요율·한도액 (공인중개사법 시행규칙 별표 1, 한쪽 당사자 기준)
+              </caption>
+              <thead>
+                <tr>
+                  <th>거래</th>
+                  <th>거래금액</th>
+                  <th>상한요율</th>
+                  <th>한도액</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>매매·교환</td><td class="num">5천만 원 미만</td><td class="num">0.6%</td><td>25만 원</td></tr>
+                <tr><td>매매·교환</td><td class="num">5천만 ~ 2억 원 미만</td><td class="num">0.5%</td><td>80만 원</td></tr>
+                <tr><td>매매·교환</td><td class="num">2억 ~ 9억 원 미만</td><td class="num">0.4%</td><td>없음</td></tr>
+                <tr><td>매매·교환</td><td class="num">9억 ~ 12억 원 미만</td><td class="num">0.5%</td><td>없음</td></tr>
+                <tr><td>매매·교환</td><td class="num">12억 ~ 15억 원 미만</td><td class="num">0.6%</td><td>없음</td></tr>
+                <tr><td>매매·교환</td><td class="num">15억 원 이상</td><td class="num">0.7%</td><td>없음</td></tr>
+                <tr><td>임대차 등</td><td class="num">5천만 원 미만</td><td class="num">0.5%</td><td>20만 원</td></tr>
+                <tr><td>임대차 등</td><td class="num">5천만 ~ 1억 원 미만</td><td class="num">0.4%</td><td>30만 원</td></tr>
+                <tr><td>임대차 등</td><td class="num">1억 ~ 6억 원 미만</td><td class="num">0.3%</td><td>없음</td></tr>
+                <tr><td>임대차 등</td><td class="num">6억 ~ 12억 원 미만</td><td class="num">0.4%</td><td>없음</td></tr>
+                <tr><td>임대차 등</td><td class="num">12억 ~ 15억 원 미만</td><td class="num">0.5%</td><td>없음</td></tr>
+                <tr><td>임대차 등</td><td class="num">15억 원 이상</td><td class="num">0.6%</td><td>없음</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="summary-grid">
+            <div class="summary-box">
+              <h4>1. 월세는 '환산보증금'으로 구간을 정합니다</h4>
+              <p>
+                보증금 1,000만 원·월세 60만 원이면 거래금액은 <strong>1,000만 + 6,000만 = 7,000만 원</strong>이 됩니다.
+                여기에 100을 곱한 합계가 5천만 원 미만이면 다시 <strong>월세 × 70</strong>으로 계산하므로, 보증금과 월세가 낮은 원룸은 구간이 내려가 요율이 달라집니다.
+              </p>
+            </div>
+            <div class="summary-box">
+              <h4>2. 구간 경계에서 상한이 크게 뛸 수 있습니다</h4>
+              <p>
+                요율은 거래금액 전체에 한 번 곱합니다. 매매 8억 9,000만 원의 상한은 0.4%로 356만 원이지만,
+                <strong>9억 원이 되는 순간 0.5%가 적용돼 450만 원</strong>이 됩니다. 계약금액이 경계에 걸쳐 있다면 이 차이를 미리 확인하세요.
+              </p>
+            </div>
+            <div class="summary-box">
+              <h4>3. 낮은 금액 구간은 한도액이 먼저 걸립니다</h4>
+              <p>
+                매매 1억 8,000만 원은 0.5%로 계산하면 90만 원이지만 한도액이 80만 원이라 80만 원이 상한입니다.
+                전세 9,999만 원도 0.4% 계산액 39만 9,999원이 한도액 30만 원을 넘어 30만 원이 상한이 됩니다.
+              </p>
+            </div>
+            <div class="summary-box">
+              <h4>4. 부가세와 협의, 두 가지만 더 확인하세요</h4>
+              <p>
+                일반과세 사무소는 상한 중개보수에 부가세 10%를 별도로 청구할 수 있고, 간이과세자는 4% 수준입니다.
+                중개사무소는 요율·한도액표를 게시해야 하므로, 계약 전에 <strong>사무소 게시표와 시·도 조례</strong>를 확인하고 금액을 협의하세요.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">자주 묻는 질문 (FAQ)</h2>
+              <p class="card-subtitle">중개보수(복비)에서 가장 많이 헷갈리는 질문</p>
+            </div>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>Q. 중개보수(복비)는 법으로 정해진 금액인가요?</summary>
+              <div class="faq-answer">
+                법으로 정해진 것은 <strong>상한요율과 한도액</strong>입니다. 공인중개사법 시행규칙 별표 1·2의 상한을 넘길 수 없고,
+                실제 금액은 그 범위 안에서 의뢰인과 개업공인중개사가 협의해 정합니다. 시·도 조례가 요율한도를 더 낮게 정할 수 있습니다.
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>Q. 월세 계약의 중개보수는 어떤 금액에 요율을 곱하나요?</summary>
+              <div class="faq-answer">
+                보증금 + (월세 × 100)으로 환산한 금액에 요율을 곱합니다. 다만 이 합계가 5천만 원 미만이면
+                보증금 + (월세 × 70)으로 다시 계산합니다. 예를 들어 보증금 500만 원·월세 40만 원은 100배 합계가 4,500만 원이라
+                70배를 적용해 3,300만 원이 거래금액이 됩니다.
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>Q. 중개보수에 부가세 10%를 더 내야 하나요?</summary>
+              <div class="faq-answer">
+                일반과세자인 중개사무소는 상한 중개보수에 부가세 10%를 별도로 청구할 수 있습니다. 간이과세자는 업종별 부가율에 따라 4% 수준이고,
+                현금영수증·세금계산서를 발급하지 않는 경우 부가세를 청구하지 않기도 합니다. 계약 전에 부가세 포함 여부를 확인하세요.
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>Q. 오피스텔 중개보수도 주택 요율과 같나요?</summary>
+              <div class="faq-answer">
+                아닙니다. 전용면적 85㎡ 이하이면서 전용 부엌·전용수세식 화장실·목욕시설을 갖춘 오피스텔은 별표 2가 적용되어
+                매매·교환 0.5%, 임대차 0.4%가 상한입니다. 요건을 갖추지 못하면 거래금액의 0.9% 이내에서 협의합니다.
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>Q. 계약을 중간에 취소하면 중개보수를 돌려받을 수 있나요?</summary>
+              <div class="faq-answer">
+                중개보수는 중개행위가 완성된 뒤 지급하는 것이 원칙이라, 계약이 성립한 뒤 단순 변심으로 해제되면 반환받기 어렵습니다.
+                다만 중개사의 고의·과실로 계약이 무효·취소된 경우에는 반환을 요구할 수 있으므로, 계약서와 중개대상물 확인·설명서를 보관하세요.
+              </div>
+            </details>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PANEL 5: 월세 세액공제 환급액 계산기
+         ==================================================================== -->
+    <section
+      id="panel-rentcredit"
+      class="tool-panel"
+      role="tabpanel"
+      aria-labelledby="tab-rentcredit"
+    >
+      <div class="hero-banner">
+        <span class="hero-eyebrow">도구 5 · 연말정산 환급</span>
+        <h1 class="hero-title">월세 세액공제 환급액 계산기</h1>
+        <p class="hero-desc">
+          총급여와 월세만 넣으면 2026년 현행 조세특례제한법 기준으로 연말정산에서 돌려받을 세액공제액을 계산합니다.
+        </p>
+      </div>
+
+      <div class="calc-layout">
+        <!-- Input Card -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">내 소득·월세 입력</h2>
+              <p class="card-subtitle">입력값은 브라우저 안에서만 계산되고 저장되지 않습니다</p>
+            </div>
+          </div>
+
+          <div class="chip-row" id="rc-presets" aria-label="소득 구간 프리셋"></div>
+
+          <div class="group-label">
+            <span>① 총급여 (연)</span>
+            <span class="group-tag blue">8,000만 원 초과 시 대상 아님</span>
+          </div>
+          <div class="chip-row" id="rc-salary-chips" aria-label="총급여 빠른 선택"></div>
+          <div class="field-grid single">
+            <div class="field">
+              <label for="rc-salary">총급여 직접 입력</label>
+              <div class="input-wrap">
+                <input type="number" id="rc-salary" inputmode="numeric" min="0" step="100" value="4500" />
+                <span class="input-unit">만 원</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-grid single">
+            <div class="field">
+              <label for="rc-other-income">근로소득 외 종합소득금액</label>
+              <div class="input-wrap">
+                <select id="rc-other-income" aria-label="종합소득금액 구간">
+                  <option value="none">없음 또는 4,500만 원 이하</option>
+                  <option value="mid">4,500만 원 초과 ~ 7,000만 원 이하</option>
+                  <option value="high">7,000만 원 초과 (공제 불가)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <p class="field-hint">
+            종합소득금액이 4,500만 원을 넘으면 17% 대신 15%가, 7,000만 원을 넘으면 공제가 적용되지 않습니다.
+          </p>
+
+          <div class="section-divider"></div>
+
+          <div class="group-label"><span>② 월세 납부 내역</span></div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="rc-rent">월세(차임)</label>
+              <div class="input-wrap">
+                <input type="number" id="rc-rent" inputmode="numeric" min="0" step="1" value="65" />
+                <span class="input-unit">만 원</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="rc-months">그해 지급 개월 수</label>
+              <div class="input-wrap">
+                <input type="number" id="rc-months" inputmode="numeric" min="1" max="12" step="1" value="12" />
+                <span class="input-unit">개월</span>
+              </div>
+            </div>
+          </div>
+          <p class="field-hint">관리비는 공제 대상이 아닙니다. 계약서에 적힌 월세만 입력하세요.</p>
+
+          <label class="toggle-row" for="rc-local-tax">
+            <span class="toggle-text">
+              <span class="toggle-title">지방소득세 10%까지 반영</span>
+              <span class="toggle-sub">소득세 공제액의 10%만큼 지방소득세도 줄어듭니다</span>
+            </span>
+            <span class="switch">
+              <input type="checkbox" id="rc-local-tax" checked />
+              <span class="slider"></span>
+            </span>
+          </label>
+
+          <div class="section-divider"></div>
+
+          <div class="group-label"><span>③ 공제 요건 확인</span></div>
+
+          <label class="toggle-row" for="rc-req-nohouse">
+            <span class="toggle-text">
+              <span class="toggle-title">무주택 세대주(또는 세대원)</span>
+              <span class="toggle-sub">12월 31일 기준 세대원 중 주택 소유자가 없어야 합니다</span>
+            </span>
+            <span class="switch">
+              <input type="checkbox" id="rc-req-nohouse" checked />
+              <span class="slider"></span>
+            </span>
+          </label>
+
+          <label class="toggle-row" for="rc-req-address">
+            <span class="toggle-text">
+              <span class="toggle-title">전입신고 주소 일치</span>
+              <span class="toggle-sub">임대차계약서 주소 = 주민등록등본 주소</span>
+            </span>
+            <span class="switch">
+              <input type="checkbox" id="rc-req-address" checked />
+              <span class="slider"></span>
+            </span>
+          </label>
+
+          <label class="toggle-row" for="rc-req-house">
+            <span class="toggle-text">
+              <span class="toggle-title">국민주택규모 또는 기준시가 4억 원 이하</span>
+              <span class="toggle-sub">전용 85㎡ 이하(읍·면 100㎡) 또는 기준시가 4억 원 이하 주택</span>
+            </span>
+            <span class="switch">
+              <input type="checkbox" id="rc-req-house" checked />
+              <span class="slider"></span>
+            </span>
+          </label>
+
+          <label class="toggle-row" for="rc-req-worker">
+            <span class="toggle-text">
+              <span class="toggle-title">근로소득자</span>
+              <span class="toggle-sub">사업소득만 있는 경우에는 적용되지 않습니다</span>
+            </span>
+            <span class="switch">
+              <input type="checkbox" id="rc-req-worker" checked />
+              <span class="slider"></span>
+            </span>
+          </label>
+
+          <button type="button" class="btn-primary" id="btn-calc-rc">
+            예상 환급액 계산하기
+          </button>
+        </div>
+
+        <!-- Result Card -->
+        <div class="result-card" id="rc-result-card" aria-live="polite">
+          <div class="result-highlight is-success" id="rc-highlight">
+            <span class="result-badge" id="rc-badge">연말정산 세액공제 17%</span>
+            <p class="result-headline" id="rc-headline">예상 세액공제 <strong>0원</strong></p>
+            <p class="result-subline" id="rc-subline">지방소득세 포함 총 0원 절감</p>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-label">적용 공제율</div>
+              <div class="kpi-value" id="rc-kpi-rate">17%</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">공제 대상 월세</div>
+              <div class="kpi-value" id="rc-kpi-eligible">0원</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">연간 지급 월세</div>
+              <div class="kpi-value" id="rc-kpi-annual">0원</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">1,000만 원 한도</div>
+              <div class="kpi-value" id="rc-kpi-limit">한도 이내</div>
+            </div>
+          </div>
+
+          <div class="section-divider"></div>
+
+          <div class="group-label"><span>환급액 상세</span></div>
+          <ul class="breakdown-list" id="rc-breakdown"></ul>
+
+          <div class="section-divider"></div>
+
+          <div class="diag-stack" id="rc-checks"></div>
+
+          <div class="info-callout" id="rc-callout"></div>
+
+          <button type="button" class="btn-secondary" id="btn-copy-rc">
+            환급액 계산 결과 복사하기
+          </button>
+        </div>
+      </div>
+
+      <!-- Editorial Summary & FAQ -->
+      <div class="editorial-section">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">월세 세액공제 핵심 요약 (2026년 과세기간)</h2>
+              <p class="card-subtitle">공제율·한도·요건을 순서대로 확인하세요</p>
+            </div>
+          </div>
+
+          <div class="standards-table-wrap">
+            <table class="standards-table">
+              <caption class="table-caption">
+                소득 구간별 공제율 (조세특례제한법 제95조의2)
+              </caption>
+              <thead>
+                <tr>
+                  <th>총급여</th>
+                  <th>종합소득금액</th>
+                  <th>공제율</th>
+                  <th>최대 공제액 (연 월세 1,000만 원 기준)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>5,500만 원 이하</td><td class="num">4,500만 원 이하</td><td class="num">17%</td><td>170만 원</td></tr>
+                <tr><td>5,500만 원 초과 ~ 8,000만 원 이하</td><td class="num">7,000만 원 이하</td><td class="num">15%</td><td>150만 원</td></tr>
+                <tr><td>8,000만 원 초과</td><td class="num">-</td><td class="num">없음</td><td>-</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="summary-grid">
+            <div class="summary-box">
+              <h4>1. 공제액 = min(연간 월세, 1,000만 원) × 공제율</h4>
+              <p>
+                월세 70만 원을 12개월 냈다면 840만 원 × 17% = <strong>142만 8,000원</strong>이 소득세에서 빠집니다.
+                여기에 지방소득세 10%(14만 2,800원)까지 줄어 실제 체감 절감액은 157만 800원이 됩니다.
+              </p>
+            </div>
+            <div class="summary-box">
+              <h4>2. 요건 4가지는 모두 충족해야 합니다</h4>
+              <ul>
+                <li>과세기간 종료일(12월 31일) 현재 <strong>무주택 세대주</strong>(세대주가 공제를 받지 않으면 세대원도 가능)</li>
+                <li>임대차계약서 주소와 주민등록등본 주소 일치(<strong>전입신고 필수</strong>)</li>
+                <li>국민주택규모(전용 85㎡ 이하) 또는 기준시가 4억 원 이하 주택(주거용 오피스텔·고시원 포함)</li>
+                <li>근로소득이 있는 근로자 (총급여 8,000만 원 이하)</li>
+              </ul>
+            </div>
+            <div class="summary-box">
+              <h4>3. 2026년 과세기간부터 달라진 점</h4>
+              <p>
+                세대주와 <strong>주소를 달리하는 배우자</strong>도 각자 공제를 받을 수 있게 되었습니다(조세특례제한법 제95조의2 제2항 신설).
+                두 사람 월세 합계 1,000만 원이 한도이며, 함께 사는 직계존비속 등이 무주택이어야 합니다.
+              </p>
+            </div>
+            <div class="summary-box">
+              <h4>4. 놓친 연도는 5년 안에 경정청구</h4>
+              <p>
+                전입신고를 늦게 했거나 회사에 서류를 내지 못해 공제를 놓쳤다면, 국세기본법상 5년 이내에
+                홈택스 <strong>경정청구</strong>로 돌려받을 수 있습니다. 임대차계약서, 주민등록등본, 월세 이체내역을 준비하세요.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">자주 묻는 질문 (FAQ)</h2>
+              <p class="card-subtitle">월세 세액공제에서 가장 많이 묻는 질문</p>
+            </div>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>Q. 월세 세액공제는 최대 얼마까지 받을 수 있나요?</summary>
+              <div class="faq-answer">
+                연간 월세액 중 1,000만 원까지 공제 대상입니다. 총급여 5,500만 원 이하(종합소득금액 4,500만 원 이하)는 17%로 최대 170만 원,
+                총급여 8,000만 원 이하(종합소득금액 7,000만 원 이하)는 15%로 최대 150만 원입니다. 지방소득세 10%를 더하면 각각 187만 원·165만 원까지 줄어듭니다.
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>Q. 관리비나 월세 지원금도 공제 대상에 포함되나요?</summary>
+              <div class="faq-answer">
+                아닙니다. 공제 대상은 임대차계약서에 적힌 월세(차임)뿐이고 관리비는 제외됩니다.
+                국가나 지방자치단체가 지원한 월세 상당액(청년월세 지원 등)도 공제 대상에서 빠집니다.
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>Q. 집주인 동의나 등본 제출이 필요한가요?</summary>
+              <div class="faq-answer">
+                집주인 동의는 필요하지 않습니다. 회사 연말정산에 임대차계약서 사본, 주민등록등본, 계좌이체 영수증(이체확인증)을 제출하면 됩니다.
+                전입신고를 하지 않았다면 다른 요건을 모두 갖춰도 공제받을 수 없으니 먼저 전입신고를 확인하세요.
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>Q. 결정세액이 0원이면 공제를 받아도 소용없나요?</summary>
+              <div class="faq-answer">
+                월세 세액공제는 내가 낸 소득세(산출세액)에서 빼는 방식이라, 낸 세금이 없으면 돌려받을 세금도 없습니다.
+                이 경우에는 현금영수증·신용카드 소득공제나 청년월세 지원, 주거급여 같은 지원 제도를 함께 확인하는 편이 유리합니다.
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>Q. 부모님 집에 전입신고만 옮겨도 공제되나요?</summary>
+              <div class="faq-answer">
+                아닙니다. 실제로 임차해 월세를 지급한 주택이어야 하고, 본인 또는 기본공제대상자 명의의 임대차계약이 있어야 합니다.
+                주소만 옮겨 두고 월세를 내지 않았다면 공제 대상이 아닙니다.
+              </div>
+            </details>
+          </div>
+        </article>
+      </div>
+    </section>
   </main>
 
   <!-- Footer with AdSense Essential Policy Links -->
@@ -863,6 +1532,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="./config.js"></script>
+  <script src="./calc.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

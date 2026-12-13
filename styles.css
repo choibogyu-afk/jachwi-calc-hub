@@ -170,11 +170,11 @@ select {
   white-space: nowrap;
 }
 
-/* Segmented Tab Bar — tuned for 390px screens */
+/* Segmented Tab Bar — tuned for 390px screens (5 tools) */
 .tab-bar {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 4px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 3px;
   padding: 4px;
   background: var(--bg);
   border-radius: var(--radius-md);
@@ -185,11 +185,11 @@ select {
   border: none;
   background: transparent;
   color: var(--text-secondary);
-  font-size: 12.5px;
+  font-size: 11.5px;
   font-weight: 600;
-  letter-spacing: -0.03em;
-  padding: 10px 4px;
-  min-height: 42px;
+  letter-spacing: -0.045em;
+  padding: 8px 2px;
+  min-height: 40px;
   border-radius: 11px;
   cursor: pointer;
   transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
@@ -199,6 +199,8 @@ select {
   gap: 4px;
   text-align: center;
   white-space: nowrap;
+  word-break: keep-all;
+  line-height: 1.2;
 }
 
 .tab-btn:hover {
@@ -1120,6 +1122,18 @@ select {
   color: var(--text-primary);
 }
 
+.doc-card h3 {
+  margin: 18px 0 8px;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+#std-sources a {
+  word-break: break-all;
+}
+
 .doc-card p,
 .doc-card li {
   font-size: 14px;
@@ -1177,6 +1191,25 @@ select {
   color: var(--primary);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+.table-caption {
+  caption-side: top;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  padding: 10px 12px 0;
+  letter-spacing: -0.02em;
+}
+
+/* 계산기 화면 안에 들어가는 요율·기준 표 */
+.card .standards-table-wrap {
+  margin: 4px 0 14px;
+}
+
+.card .standards-table {
+  min-width: 380px;
 }
 
 /* ==========================================================================
@@ -1254,8 +1287,9 @@ select {
   }
 
   .tab-btn {
-    font-size: 14px;
-    padding: 11px 12px;
+    font-size: 13.5px;
+    letter-spacing: -0.03em;
+    padding: 11px 8px;
   }
 
   .main-container {
