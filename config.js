@@ -5,6 +5,9 @@
  * 아래 숫자만 수정하면 5가지 계산기의 화면 기본값·프리셋과
  * '계산 기준 안내(standards.html)' 페이지의 안내 문구가 자동으로 반영됩니다.
  *
+ * ※ 청년월세·주거급여 자가진단의 법정 기준값은 calc.js 의 YOUTH_RENT 에서
+ *    불러옵니다(config.js 보다 calc.js 를 먼저 불러와야 합니다).
+ *
  * ※ 4·5번째 계산기(중개보수·월세 세액공제)의 법정 요율·구간·한도는
  *    단위 테스트(tests/calc.test.js)로 검증하는 순수 계산 엔진 calc.js 에 있습니다.
  *    법령이 바뀌면 calc.js 의 표를 고치고 `node tests/calc.test.js` 로 검증하세요.
@@ -126,24 +129,15 @@ window.MONEYNOTE_CONFIG = {
       4: 6494738, // 4인 가구
     },
 
-    /** 청년월세 지원 기준 (국토교통부, 2026년 검수용) */
-    youthMonthlyRent: {
-      programName: "청년월세 지원",
-      minAge: 19,
-      maxAge: 34,
-      maxMonthlySupportWon: 200000,       // 월 최대 20만 원
-      maxMonths: 24,                      // 최대 24개월 (총 480만 원)
-      youthMedianIncomeRatio: 0.60,       // 청년독립가구 기준 중위소득 60% 이하
-      originalMedianIncomeRatio: 1.00,    // 원가구 기준 중위소득 100% 이하
-      youthAssetLimitWon: 122000000,      // 청년가구 재산가액 1억 2,200만 원 이하
-      originalAssetLimitWon: 470000000,   // 원가구 재산가액 4억 7,000만 원 이하
-      maxDepositWon: 50000000,            // 임차보증금 5,000만 원 이하
-      maxMonthlyRentWon: 700000,          // 월세 70만 원 이하
-      rentConversionRate: 0.055,          // 월세 초과 시 보증금 환산율 (연 5.5%)
-      maxCombinedMonthlyWon: 900000,      // 보증금 월세환산액 + 월세 합계 90만 원 이하
-      independentExemptionAge: 30,        // 만 30세 이상 등은 원가구 소득·재산 미고려
-      subscriptionAccountRequired: true,  // 청약통장 가입 필수 여부
-    },
+    /**
+     * 청년월세 지원 기준 — 2026년 국토교통부 계속사업 기준
+     * 법정 수치의 단일 출처는 calc.js 의 YOUTH_RENT 이며, 화면·사이트맵·기준표는
+     * 이 값을 그대로 받아 씁니다. (index.html / standards.html 의 data-cfg 바인딩)
+     */
+    youthMonthlyRent: Object.assign(
+      { programName: "청년월세 지원" },
+      (window.MONEYNOTE_CALC && window.MONEYNOTE_CALC.YOUTH_RENT) || {}
+    ),
 
     /** 주거급여 (임차가구) 기준 (국토교통부, 2026년 검수용) */
     housingBenefit: {
@@ -167,7 +161,6 @@ window.MONEYNOTE_CONFIG = {
       depositMan: 1000,
       monthlyRentMan: 55,
       regionTier: "tier1",
-      hasSubscriptionAccount: true,
       meetsOriginalHouseholdRule: true,
     },
   },

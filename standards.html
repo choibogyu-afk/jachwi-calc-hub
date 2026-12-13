@@ -68,6 +68,14 @@
       </ul>
 
       <h2>2. 청년월세 · 주거급여 자가진단 기준</h2>
+      <p>
+        청년월세 지원은 <strong>2026년부터 계속사업으로 전환</strong>되면서 선정기준이 바뀌었습니다.
+        월세 상한은 <strong>60만 원</strong>이며, 월세가 60만 원을 넘으면 임차보증금을 
+        <strong>연 2.5%</strong>(주택임대차보호법 제7조의2 제2호의 한국은행 기준금리)로 월세 환산해 더한 금액이 
+        <strong>70만 원 이하</strong>인지 봅니다. 2차 한시사업 때 신설됐던 <strong>주택청약통장 가입 요건은 삭제</strong>되었습니다.
+        근거: 국토교통부 보도자료(2026. 3. 18.), 정부24 「청년월세 지원」 서비스 안내(최종수정 2026. 5. 8.), 복지로 「2026년 청년월세 지원 신청 안내」(2026. 3. 20.).
+        주거급여는 국토교통부고시 제2025-506호「2026년 주거급여 선정기준 및 최저보장수준」기준입니다.
+      </p>
       <div class="standards-table-wrap">
         <table class="standards-table">
           <thead>
@@ -80,6 +88,11 @@
           <tbody id="std-table-hs"></tbody>
         </table>
       </div>
+      <ul>
+        <li><strong>2026년 모집 일정</strong>: 신청 2026. 3. 30.~5. 29.(마감) · 선정자 발표 2026. 9. 14. · 2026년 신규 수혜자는 2028년 12월까지 지원(5월분부터 소급 지급)</li>
+        <li><strong>환산합계</strong> = (임차보증금 × 2.5% ÷ 12) + 월세 — 월세가 60만 원 이하인 경우에는 보증금 환산 없이 통과</li>
+        <li><strong>원가구 심사 제외</strong>: 만 30세 이상, 혼인, 미혼부·모, 또는 중위소득 50% 이상 소득으로 생계를 달리한다고 인정되는 경우</li>
+      </ul>
 
       <h2>3. 알바 주휴수당 · 실수령액 계산 기준</h2>
       <div class="standards-table-wrap">
@@ -182,8 +195,8 @@
     </div>
   </footer>
 
-  <script src="./config.js"></script>
   <script src="./calc.js"></script>
+  <script src="./config.js"></script>
   <script>
     (function () {
       const cfg = window.MONEYNOTE_CONFIG;
@@ -215,9 +228,11 @@
       const hb = hs.housingBenefit;
       document.getElementById("std-table-hs").innerHTML = [
         row("1인 가구 기준 중위소득 (100%)", `월 ${fmt(med1)}원`, "보건복지부 고시 기준"),
-        row("청년월세 연령 / 지원한도", `만 ${ym.minAge}~${ym.maxAge}세 · 월 최대 ${fmt(ym.maxMonthlySupportWon / 10000)}만 원`, `최대 ${ym.maxMonths}개월`),
+        row("청년월세 연령 / 지원한도", `만 ${ym.minAge}~${ym.maxAge}세 · 월 최대 ${fmt(ym.maxMonthlySupportWon / 10000)}만 원`, `최대 ${ym.maxMonths}회(생애 1회)`),
         row("청년월세 소득 기준 (중위 60%)", `월 ${fmt(med1 * ym.youthMedianIncomeRatio)}원 이하`, `청년가구 재산 ${(ym.youthAssetLimitWon / 100000000).toFixed(2)}억 이하`),
+        row("청년월세 원가구 소득·재산 기준", `월 ${fmt(med1 * ym.originalMedianIncomeRatio)}원 이하`, `원가구 재산 ${(ym.originalAssetLimitWon / 100000000).toFixed(1)}억 이하`),
         row("청년월세 주택 기준", `보증금 ${fmt(ym.maxDepositWon / 10000)}만 · 월세 ${fmt(ym.maxMonthlyRentWon / 10000)}만 이하`, `월세 초과 시 환산율 ${(ym.rentConversionRate * 100).toFixed(1)}% 적용 합계 ${fmt(ym.maxCombinedMonthlyWon / 10000)}만 이하`),
+        row("청년월세 청약통장 요건", ym.subscriptionAccountRequired ? "가입 필수" : "요건 없음", ym.subscriptionAccountRequired ? "—" : "2026년 신규 모집부터 폐지"),
         row("주거급여 소득 기준 (중위 48%)", `월 ${fmt(med1 * hb.medianIncomeRatio)}원 이하`, "소득인정액 기준"),
         row("주거급여 1인 기준임대료 (1~4급지)", `${fmt(hb.standardRent1PersonWon.tier1.amount)} / ${fmt(hb.standardRent1PersonWon.tier2.amount)} / ${fmt(hb.standardRent1PersonWon.tier3.amount)} / ${fmt(hb.standardRent1PersonWon.tier4.amount)}원`, "서울 / 경기·인천 / 광역시·세종 / 그 외"),
       ].join("");

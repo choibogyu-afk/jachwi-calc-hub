@@ -2,6 +2,7 @@
  * 자취생 머니노트 — 계산 엔진 단위 테스트
  * 실행: node tests/calc.test.js
  * 근거: 공인중개사법 시행규칙 별표 1·2, 조세특례제한법 제95조의2 (2026-12-14 확인)
+ *       청년월세 지원: 국토교통부 2026. 3. 18. 보도자료·정부24 서비스 안내(2026. 5. 8.)·복지로 2026년 신청 안내
  */
 "use strict";
 
@@ -404,6 +405,130 @@ test("전입신고 미이행 → warn", () => {
   });
   assert.strictEqual(r.status, "warn");
   assert.ok(r.missing.some((m) => m.includes("전입신고")));
+});
+
+/* ==========================================================================
+   F. 청년월세 지원 자가진단 (2026년 국토교통부 계속사업 기준)
+   ========================================================================== */
+console.log("\n[F] 청년월세 지원 자가진단 (2026 기준)");
+
+const YOUTH = calc.YOUTH_RENT;
+const MEDIAN_1 = 2564238; // 2026년 1인 가구 기준 중위소득 (보건복지부 고시 제2025-135호)
+
+/** 2026년 기준 통과하는 기본 입력값 */
+function youthInput(over) {
+  return Object.assign(
+    {
+      age: 25,
+      incomeWon: 1000000,
+      depositWon: 10000000,
+      rentWon: 550000,
+      independentRent: true,
+      meetsOriginalHouseholdRule: true,
+      hasSubscriptionAccount: false,
+      youthMedianIncomeWon: MEDIAN_1,
+    },
+    over || {}
+  );
+}
+
+test("2026 기준 상수: 월세 60만·보증금 5천만·환산 2.5%·합산 70만·지원 20만×24회", () => {
+  assert.strictEqual(YOUTH.maxMonthlyRentWon, 600000);
+  assert.strictEqual(YOUTH.maxDepositWon, 50000000);
+  assert.strictEqual(YOUTH.rentConversionRate, 0.025);
+  assert.strictEqual(YOUTH.maxCombinedMonthlyWon, 700000);
+  assert.strictEqual(YOUTH.maxMonthlySupportWon, 200000);
+  assert.strictEqual(YOUTH.maxMonths, 24);
+  assert.strictEqual(YOUTH.minAge, 19);
+  assert.strictEqual(YOUTH.maxAge, 34);
+});
+
+test("청약통장 요건은 2026년 신규 모집부터 폐지 → 미가입이어도 신청 가능", () => {
+  assert.strictEqual(YOUTH.subscriptionAccountRequired, false);
+  const r = calc.evaluateYouthRentSupport(youthInput({ hasSubscriptionAccount: false }));
+  assert.strictEqual(r.subscriptionOk, true);
+  assert.strictEqual(r.eligible, true);
+});
+
+test("기본 조건(만 25세·월소득 100만·보증금 1,000만·월세 55만) → 신청 가능, 월 20만 원", () => {
+  const r = calc.evaluateYouthRentSupport(youthInput());
+  assert.strictEqual(r.eligible, true);
+  assert.strictEqual(r.estimatedMonthlyWon, 200000);
+  assert.strictEqual(r.estimatedTotalWon, 4800000);
+});
+
+test("경계: 월세 정확히 60만 원 → 직접 기준 충족", () => {
+  const r = calc.evaluateYouthRentSupport(youthInput({ rentWon: 600000, depositWon: 0 }));
+  assert.strictEqual(r.rentDirectOk, true);
+  assert.strictEqual(r.housingOk, true);
+  assert.strictEqual(r.eligible, true);
+});
+
+test("경계: 월세 60만 1원 → 직접 기준 미달, 보증금 환산 후 합산 70만 이하라 통과", () => {
+  const r = calc.evaluateYouthRentSupport(youthInput({ rentWon: 600001, depositWon: 10000000 }));
+  assert.strictEqual(r.rentDirectOk, false);
+  assert.strictEqual(r.rentCombinedOk, true);
+  assert.strictEqual(r.housingOk, true);
+  assert.strictEqual(r.estimatedMonthlyWon, 200000);
+});
+
+test("환산율 2.5%: 보증금 2,000만·월세 65만 → 41,667+650,000=691,667원으로 통과 (5.5%였다면 741,667원으로 탈락)", () => {
+  const r = calc.evaluateYouthRentSupport(youthInput({ rentWon: 650000, depositWon: 20000000 }));
+  assert.strictEqual(Math.round(r.depositConvertedMonthly), 41667);
+  assert.strictEqual(Math.round(r.combinedMonthly), 691667);
+  assert.strictEqual(r.housingOk, true);
+});
+
+test("합산 70만 원 초과 → 주택 요건 미충족", () => {
+  const r = calc.evaluateYouthRentSupport(youthInput({ rentWon: 650000, depositWon: 30000000 }));
+  assert.strictEqual(Math.round(r.combinedMonthly), 712500);
+  assert.strictEqual(r.housingOk, false);
+  assert.strictEqual(r.eligible, false);
+});
+
+test("보증금 5,000만 원 초과 → 월세가 낮아도 탈락", () => {
+  const r = calc.evaluateYouthRentSupport(youthInput({ rentWon: 300000, depositWon: 51000000 }));
+  assert.strictEqual(r.depositOk, false);
+  assert.strictEqual(r.housingOk, false);
+  assert.strictEqual(r.eligible, false);
+});
+
+test("연령 경계: 만 19세·34세는 가능, 18세·35세는 불가", () => {
+  assert.strictEqual(calc.evaluateYouthRentSupport(youthInput({ age: 19 })).ageOk, true);
+  assert.strictEqual(calc.evaluateYouthRentSupport(youthInput({ age: 34 })).ageOk, true);
+  assert.strictEqual(calc.evaluateYouthRentSupport(youthInput({ age: 18 })).eligible, false);
+  assert.strictEqual(calc.evaluateYouthRentSupport(youthInput({ age: 35 })).eligible, false);
+});
+
+test("소득 경계: 중위 60%(1,538,542.8원) 이하면 충족, 1,538,543원은 초과 (만 25세는 독립소득 미달)", () => {
+  assert.strictEqual(calc.evaluateYouthRentSupport(youthInput({ incomeWon: 1538000 })).incomeOk, true);
+  const over = calc.evaluateYouthRentSupport(youthInput({ incomeWon: 1538543 }));
+  assert.strictEqual(over.incomeOk, false);
+  assert.strictEqual(over.eligible, false);
+});
+
+test("만 30세 이상은 원가구 심사 제외 → 원가구 미충족이어도 통과", () => {
+  const young = calc.evaluateYouthRentSupport(youthInput({ age: 25, meetsOriginalHouseholdRule: false }));
+  assert.strictEqual(young.autoIndependent, false);
+  assert.strictEqual(young.eligible, false);
+  const thirty = calc.evaluateYouthRentSupport(
+    youthInput({ age: 31, incomeWon: 900000, meetsOriginalHouseholdRule: false })
+  );
+  assert.strictEqual(thirty.autoIndependent, true);
+  assert.strictEqual(thirty.eligible, true);
+});
+
+test("부모와 동거·자가 거주는 신청 대상 아님", () => {
+  assert.strictEqual(calc.evaluateYouthRentSupport(youthInput({ independentRent: false })).eligible, false);
+});
+
+test("criteria를 넘기면 기준값을 덮어쓸 수 있다(기준 변경 대응)", () => {
+  const r = calc.evaluateYouthRentSupport(
+    youthInput({ rentWon: 650000, depositWon: 0 }),
+    { maxMonthlyRentWon: 700000 }
+  );
+  assert.strictEqual(r.rentDirectOk, true);
+  assert.strictEqual(r.eligible, true);
 });
 
 console.log(`\n결과: ${passed}개 통과, ${failures.length}개 실패`);

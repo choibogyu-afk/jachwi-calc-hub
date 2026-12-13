@@ -10,6 +10,10 @@
  *                   같은 규칙 별표 2(오피스텔, 2026. 8. 28. 시행)
  *  - 월세 세액공제: 조세특례제한법 제95조의2(2025. 12. 23. 개정, 2026년 과세기간 적용)
  *                   같은 법 시행령 제95조
+ *  - 청년월세 지원: 국토교통부 보도자료 2026. 3. 18.(계속사업 전환·청약통장 요건 폐지),
+ *                   정부24 「청년월세 지원」 서비스 안내(최종수정 2026. 5. 8.) 선정기준,
+ *                   복지로 「2026년 청년월세 지원 신청 안내」(2026. 3. 20.)
+ *                   2026년 기준 중위소득: 보건복지부 고시 제2025-135호
  */
 (function (root, factory) {
   const api = factory();
@@ -265,6 +269,111 @@
     };
   }
 
+  /* ======================================================================
+     3. 청년월세 지원 자가진단 (국토교통부 2026년 계속사업 기준)
+     ====================================================================== */
+
+  /**
+   * 2026년 「청년월세 지원사업」 선정기준
+   *  - 임차보증금 5,000만 원 이하 + 월세 60만 원 이하
+   *  - 월세가 60만 원을 넘으면 (보증금 × 연 2.5% ÷ 12) + 월세 ≤ 70만 원이면 지원 가능
+   *    (2.5% = 주택임대차보호법 제7조의2 제2호의 한국은행 기준금리)
+   *  - 청년가구: 중위소득 60% 이하 / 재산 1억 2,200만 원 이하
+   *  - 원가구: 중위소득 100% 이하 / 재산 4억 7,000만 원 이하
+   *  - 청약통장 가입 요건은 2026년 신규 모집부터 삭제됨
+   */
+  const YOUTH_RENT = {
+    programName: "청년월세 지원",
+    referenceYear: 2026,
+    minAge: 19,
+    maxAge: 34,
+    maxMonthlySupportWon: 200000, // 실제 납부 월세 범위 내 월 최대 20만 원
+    maxMonths: 24, // 최대 24회(생애 1회)
+    youthMedianIncomeRatio: 0.6, // 청년가구 기준 중위소득 60%
+    originalMedianIncomeRatio: 1.0, // 원가구 기준 중위소득 100%
+    youthAssetLimitWon: 122000000, // 청년가구 재산 1억 2,200만 원
+    originalAssetLimitWon: 470000000, // 원가구 재산 4억 7,000만 원
+    maxDepositWon: 50000000, // 임차보증금 5,000만 원 이하
+    maxMonthlyRentWon: 600000, // 월세 60만 원 이하
+    rentConversionRate: 0.025, // 월세 초과 시 보증금 환산율 (연 2.5%)
+    maxCombinedMonthlyWon: 700000, // 보증금 월세환산액 + 월세 70만 원 이하
+    independentExemptionAge: 30, // 만 30세 이상은 원가구 소득·재산 미고려
+    independentIncomeRatio: 0.5, // 만 30세 미만이어도 중위 50% 이상 소득이면 독립 인정
+    subscriptionAccountRequired: false, // 2026년 신규 모집부터 청약통장 요건 폐지
+  };
+
+  /**
+   * 청년월세 지원 자가진단 — 요건별 충족 여부만 판정하는 순수 함수
+   * @param {object} input
+   *   age: 만 나이
+   *   incomeWon: 청년가구 월 소득평가액 (원)
+   *   depositWon / rentWon: 임차보증금·월세 (원)
+   *   independentRent: 부모와 별도 거주하는 무주택 임차 여부
+   *   meetsOriginalHouseholdRule: 원가구 소득·재산 기준 충족 체크 여부
+   *   hasSubscriptionAccount: 청약통장 가입 여부 (2026년부터 요건 아님, 참고값)
+   *   youthMedianIncomeWon: 1인 가구 기준 중위소득 (원)
+   *   criteria: YOUTH_RENT 기본값을 덮어쓸 기준값 (테스트·기준 변경용)
+   * @param {object} [overrides] 두 번째 인자로 기준값을 바로 덮어쓸 수도 있습니다.
+   */
+  function evaluateYouthRentSupport(input, overrides) {
+    const criteria = Object.assign({}, YOUTH_RENT, (input && input.criteria) || {}, overrides || {});
+    const src = input || {};
+    const age = Math.max(0, Math.round(Number(src.age) || 0));
+    const incomeWon = Math.max(0, Math.round(Number(src.incomeWon) || 0));
+    const depositWon = Math.max(0, Math.round(Number(src.depositWon) || 0));
+    const rentWon = Math.max(0, Math.round(Number(src.rentWon) || 0));
+    const youthMedianIncomeWon = Math.max(0, Math.round(Number(src.youthMedianIncomeWon) || 0));
+
+    const ageOk = age >= criteria.minAge && age <= criteria.maxAge;
+    const residenceOk = src.independentRent === true;
+    const incomeLimitWon = youthMedianIncomeWon * criteria.youthMedianIncomeRatio;
+    // 중위소득을 넘기지 않으면 소득 심사는 생략(불리하게 판정하지 않음)
+    const incomeOk = youthMedianIncomeWon > 0 ? incomeWon <= incomeLimitWon : true;
+
+    // 보증금을 월세로 환산 (연 2.5% ÷ 12개월)
+    const depositConvertedMonthly = (depositWon * criteria.rentConversionRate) / 12;
+    const combinedMonthly = depositConvertedMonthly + rentWon;
+    const depositOk = depositWon <= criteria.maxDepositWon;
+    const rentDirectOk = rentWon <= criteria.maxMonthlyRentWon;
+    const rentCombinedOk = combinedMonthly <= criteria.maxCombinedMonthlyWon;
+    const housingOk = depositOk && (rentDirectOk || rentCombinedOk);
+
+    const autoIndependent =
+      age >= criteria.independentExemptionAge ||
+      (youthMedianIncomeWon > 0 && incomeWon >= youthMedianIncomeWon * criteria.independentIncomeRatio);
+    const originalHouseholdOk = autoIndependent || src.meetsOriginalHouseholdRule !== false;
+    const subscriptionOk = !criteria.subscriptionAccountRequired || src.hasSubscriptionAccount !== false;
+
+    const hardPass = ageOk && residenceOk && incomeOk && housingOk && originalHouseholdOk;
+    const eligible = hardPass && subscriptionOk;
+    const estimatedMonthlyWon = Math.min(rentWon, criteria.maxMonthlySupportWon);
+
+    return {
+      criteria,
+      age,
+      incomeWon,
+      depositWon,
+      rentWon,
+      incomeLimitWon,
+      ageOk,
+      residenceOk,
+      incomeOk,
+      depositOk,
+      rentDirectOk,
+      rentCombinedOk,
+      housingOk,
+      depositConvertedMonthly,
+      combinedMonthly,
+      autoIndependent,
+      originalHouseholdOk,
+      subscriptionOk,
+      hardPass,
+      eligible,
+      estimatedMonthlyWon,
+      estimatedTotalWon: estimatedMonthlyWon * criteria.maxMonths,
+    };
+  }
+
   /** 이자·이용료 없이 안전하게 숫자 포맷 (테스트용) */
   function formatWon(won) {
     return `${Math.round(Number(won) || 0).toLocaleString("ko-KR")}원`;
@@ -280,6 +389,8 @@
     HOUSE_RENT_TIERS,
     OFFICETEL,
     RENT_CREDIT,
+    YOUTH_RENT,
+    evaluateYouthRentSupport,
     convertWolseDealAmount,
     calcBrokerFee,
     calcRentTaxCredit,

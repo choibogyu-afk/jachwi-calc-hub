@@ -575,16 +575,9 @@
             참고: 1인 중위소득 48%(주거급여) 약 <span data-cfg="hs.hbLimitMan">123</span>만 원 / 60%(청년월세) 약 <span data-cfg="hs.ymLimitMan">154</span>만 원
           </p>
 
-          <label class="toggle-row" for="hs-sub-account">
-            <span class="toggle-text">
-              <span class="toggle-title">주택청약통장 가입되어 있음</span>
-              <span class="toggle-sub">청년월세 신청 필수 조건 (신청 직전 가입 가능)</span>
-            </span>
-            <span class="switch">
-              <input type="checkbox" id="hs-sub-account" checked />
-              <span class="slider"></span>
-            </span>
-          </label>
+          <p class="field-hint">
+            주택청약통장 가입 요건은 <strong>2026년 신규 모집부터 폐지</strong>되어 확인하지 않습니다.
+          </p>
 
           <label class="toggle-row" for="hs-orig-rule">
             <span class="toggle-text">
@@ -614,7 +607,7 @@
 
           <div class="info-callout" id="hs-callout">
             <strong>중복 수급 주의:</strong> 주거급여 수급자가 청년월세 지원을 함께 신청하면, 주거급여 지급액을 차감한 차액만 지원됩니다.
-            최종 선정 여부는 복지로·마이홈포털 모의계산 및 주민센터 소득재산 조사를 통해 확정됩니다.
+            2026년 신규 모집(3.30~5.29)은 마감되었고, 계속사업으로 전환되어 이후에도 정기 모집이 이어집니다. 일정과 최종 선정 여부는 복지로·마이홈포털 모의계산 및 주민센터 소득재산 조사로 확인하세요.
           </div>
 
           <button type="button" class="btn-secondary" id="btn-copy-hs">
@@ -638,15 +631,15 @@
               <ul>
                 <li>대상: 부모와 별도 거주하는 만 <span data-cfg="hs.minAge">19</span>~<span data-cfg="hs.maxAge">34</span>세 무주택 청년</li>
                 <li>지원금: 실제 월세 범위 내 <strong>월 최대 <span data-cfg="hs.ymMaxSupportMan">20</span>만 원</strong>, 최대 <span data-cfg="hs.ymMaxMonths">24</span>개월</li>
-                <li>소득·재산: 청년가구 중위 60% 이하(약 <span data-cfg="hs.ymLimitMan">154</span>만 원) · 재산 <span data-cfg="hs.youthAssetEok">1.22</span>억 이하</li>
-                <li>주택: 보증금 <span data-cfg="hs.maxDepositMan">5,000</span>만 원 이하, 월세 <span data-cfg="hs.maxRentMan">70</span>만 원 이하</li>
+                <li>소득·재산: 청년가구 중위 60% 이하(약 <span data-cfg="hs.ymLimitMan">154</span>만 원) · 재산 <span data-cfg="hs.youthAssetEok">1.22</span>억 이하 / 원가구 중위 100% 이하 · 재산 <span data-cfg="hs.origAssetEok">4.70</span>억 이하</li>
+                <li>주택: 보증금 <span data-cfg="hs.maxDepositMan">5,000</span>만 원 이하, 월세 <span data-cfg="hs.maxRentMan">60</span>만 원 이하</li>
               </ul>
             </div>
             <div class="summary-box">
-              <h4>2. 월세가 <span data-cfg="hs.maxRentMan">70</span>만 원을 넘으면 무조건 탈락일까?</h4>
+              <h4>2. 월세가 <span data-cfg="hs.maxRentMan">60</span>만 원을 넘으면 무조건 탈락일까?</h4>
               <p>
-                아닙니다! 월세가 <span data-cfg="hs.maxRentMan">70</span>만 원을 초과하더라도
-                <strong>(보증금 × <span data-cfg="hs.convRatePct">5.5</span>% ÷ 12) + 월세 ≤ <span data-cfg="hs.maxCombinedMan">90</span>만 원</strong>
+                아닙니다! 월세가 <span data-cfg="hs.maxRentMan">60</span>만 원을 초과하더라도
+                <strong>(보증금 × <span data-cfg="hs.convRatePct">2.5</span>% ÷ 12) + 월세 ≤ <span data-cfg="hs.maxCombinedMan">70</span>만 원</strong>
                 기준을 충족하면 신청이 가능합니다. 보증금이 적은 반전세·원룸이라면 꼭 환산 합계를 체크해 보세요.
               </p>
             </div>
@@ -677,10 +670,10 @@
           </div>
           <div class="faq-list">
             <details class="faq-item">
-              <summary>Q. 청약통장이 지금 없는데 신청할 수 없나요?</summary>
+              <summary>Q. 청약통장이 없어도 신청할 수 있나요?</summary>
               <div class="faq-answer">
-                신청일 전까지 주택청약종합저축에 새로 가입해 납입확인서를 제출하면 요건을 충족할 수 있습니다.
-                가입 기간이나 납입 횟수 제한이 별도로 없는 경우가 대부분이므로 신청 전 은행 앱에서 가입 여부를 확인해 보세요.
+                네, 신청할 수 있습니다. 2차 한시사업 때 신설됐던 <strong>주택청약통장 가입 요건은 2026년 신규 모집부터 삭제</strong>되었습니다.
+                대신 임대차계약서(또는 입실확인서)와 최근 3개월 월세 이체 내역, 전입신고가 확인되어야 합니다.
               </div>
             </details>
             <details class="faq-item">
@@ -1531,8 +1524,9 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./config.js"></script>
+  <!-- calc.js(법정 기준·계산 엔진)를 먼저 불러온 뒤 config.js 가 그 수치를 받아 화면에 바인딩합니다 -->
   <script src="./calc.js"></script>
+  <script src="./config.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

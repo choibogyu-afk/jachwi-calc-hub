@@ -106,6 +106,7 @@
       "hs.hbLimitMan": fmtInt((med1 * hs.housingBenefit.medianIncomeRatio) / 10000),
       "hs.hbRatioPct": String(Math.round(hs.housingBenefit.medianIncomeRatio * 100)),
       "hs.youthAssetEok": (hs.youthMonthlyRent.youthAssetLimitWon / 100000000).toFixed(2),
+      "hs.origAssetEok": (hs.youthMonthlyRent.originalAssetLimitWon / 100000000).toFixed(2),
       "hs.maxDepositMan": fmtInt(hs.youthMonthlyRent.maxDepositWon / 10000),
       "hs.maxRentMan": fmtInt(hs.youthMonthlyRent.maxMonthlyRentWon / 10000),
       "hs.convRatePct": (hs.youthMonthlyRent.rentConversionRate * 100).toFixed(1),
@@ -399,7 +400,6 @@
     document.getElementById("hs-deposit").value = d.depositMan;
     document.getElementById("hs-rent").value = d.monthlyRentMan;
     document.getElementById("hs-region").value = d.regionTier;
-    document.getElementById("hs-sub-account").checked = d.hasSubscriptionAccount;
     document.getElementById("hs-orig-rule").checked = d.meetsOriginalHouseholdRule;
 
     // Age quick chips
@@ -427,7 +427,7 @@
       });
     });
 
-    ["hs-age", "hs-income", "hs-deposit", "hs-rent", "hs-region", "hs-sub-account", "hs-orig-rule"].forEach(
+    ["hs-age", "hs-income", "hs-deposit", "hs-rent", "hs-region", "hs-orig-rule"].forEach(
       (id) => {
         document.getElementById(id).addEventListener("input", calculateHousingSupport);
         document.getElementById(id).addEventListener("change", calculateHousingSupport);
@@ -455,27 +455,37 @@
     const depositWon = numVal("hs-deposit") * 10000;
     const rentWon = numVal("hs-rent") * 10000;
     const regionKey = document.getElementById("hs-region").value;
-    const hasSubAccount = document.getElementById("hs-sub-account").checked;
     const meetsOrigRule = document.getElementById("hs-orig-rule").checked;
 
     const ymIncomeLimit = med1 * ym.youthMedianIncomeRatio;
     const hbIncomeLimit = med1 * hb.medianIncomeRatio;
     const regionInfo = hb.standardRent1PersonWon[regionKey] || hb.standardRent1PersonWon.tier1;
 
-    // --- 1) 청년월세 지원 진단 ---
-    const ymAgeOk = age >= ym.minAge && age <= ym.maxAge;
-    const ymResOk = hsResidence === "independent_rent";
-    const ymIncomeOk = incomeWon <= ymIncomeLimit;
-
-    const depositConvertedMonthly = (depositWon * ym.rentConversionRate) / 12;
-    const combinedMonthly = depositConvertedMonthly + rentWon;
-    const ymDepositOk = depositWon <= ym.maxDepositWon;
-    const ymRentDirectOk = rentWon <= ym.maxMonthlyRentWon;
-    const ymRentCombinedOk = combinedMonthly <= ym.maxCombinedMonthlyWon;
-    const ymHousingOk = ymDepositOk && (ymRentDirectOk || ymRentCombinedOk);
-
-    const isAutoIndependent = age >= ym.independentExemptionAge || incomeWon >= med1 * 0.5;
-    const ymOrigOk = isAutoIndependent || meetsOrigRule;
+    // --- 1) 청년월세 지원 진단 (calc.js 의 2026년 기준으로 요건만 판정) ---
+    const ymEval = CALC.evaluateYouthRentSupport({
+      age,
+      incomeWon,
+      depositWon,
+      rentWon,
+      independentRent: hsResidence === "independent_rent",
+      meetsOriginalHouseholdRule: meetsOrigRule,
+      youthMedianIncomeWon: med1,
+      criteria: ym,
+    });
+    const {
+      ageOk: ymAgeOk,
+      residenceOk: ymResOk,
+      incomeOk: ymIncomeOk,
+      depositOk: ymDepositOk,
+      rentDirectOk: ymRentDirectOk,
+      rentCombinedOk: ymRentCombinedOk,
+      housingOk: ymHousingOk,
+      depositConvertedMonthly,
+      combinedMonthly,
+      autoIndependent: isAutoIndependent,
+    } = ymEval;
+    const ymHardPass = ymEval.hardPass;
+    const ymIncomeRatioPct = Math.round(ym.youthMedianIncomeRatio * 100);
 
     const ymChecks = [
       {
@@ -493,53 +503,42 @@
       {
         state: ymIncomeOk ? "ok" : "no",
         text: ymIncomeOk
-          ? `월 소득 ${fmtWon(incomeWon)} ≤ 중위 60%(${fmtWon(ymIncomeLimit)})`
-          : `월 소득 ${fmtWon(incomeWon)} > 중위 60%(${fmtWon(ymIncomeLimit)}) 초과`,
+          ? `월 소득 ${fmtWon(incomeWon)} ≤ 중위 ${ymIncomeRatioPct}%(${fmtWon(ymIncomeLimit)})`
+          : `월 소득 ${fmtWon(incomeWon)} > 중위 ${ymIncomeRatioPct}%(${fmtWon(ymIncomeLimit)}) 초과`,
       },
       {
         state: ymHousingOk ? "ok" : "no",
         text: !ymDepositOk
           ? `보증금 ${fmtMan(depositWon)} > 한도 ${fmtMan(ym.maxDepositWon)} 초과`
           : ymRentDirectOk
-            ? `보증금 ${fmtMan(depositWon)} · 월세 ${fmtWon(rentWon)} 기준 충족`
+            ? `보증금 ${fmtMan(depositWon)} · 월세 ${fmtWon(rentWon)} 기준 충족 (월세 ${fmtMan(ym.maxMonthlyRentWon)} 이하)`
             : ymRentCombinedOk
-              ? `월세 70만 초과이나 환산합계 ${fmtWon(combinedMonthly)} ≤ ${fmtWon(ym.maxCombinedMonthlyWon)} 충족`
+              ? `월세 ${fmtMan(ym.maxMonthlyRentWon)} 초과이나 보증금 환산 ${fmtWon(depositConvertedMonthly)} + 월세 = ${fmtWon(combinedMonthly)} ≤ ${fmtWon(ym.maxCombinedMonthlyWon)} 충족`
               : `보증금 환산액+월세 합계 ${fmtWon(combinedMonthly)} > ${fmtWon(ym.maxCombinedMonthlyWon)} 초과`,
       },
       {
-        state: hasSubAccount ? "ok" : "warn",
-        text: hasSubAccount
-          ? "주택청약통장 가입 요건 충족"
-          : "청약통장 미가입 (신청 전 신규 가입하면 충족 가능)",
-      },
-      {
-        state: ymOrigOk ? "ok" : "no",
+        state: ymEval.originalHouseholdOk ? "ok" : "no",
         text: isAutoIndependent
           ? `만 ${ym.independentExemptionAge}세 이상 또는 독립소득 인정 구간 (원가구 심사 제외 가능)`
-          : ymOrigOk
+          : ymEval.originalHouseholdOk
             ? "원가구 소득·재산 기준 충족 체크됨"
             : "원가구(부모님) 소득·재산 기준 초과 체크됨",
       },
     ];
 
-    const ymHardPass = ymAgeOk && ymResOk && ymIncomeOk && ymHousingOk && ymOrigOk;
     let ymStatus = "fail";
     let ymPill = "미해당";
     let ymAmountText = "현재 조건에서는 신청이 어렵습니다";
-    const ymEstMonthly = Math.min(rentWon, ym.maxMonthlySupportWon);
-    const ymEstTotal = ymEstMonthly * ym.maxMonths;
+    const ymEstMonthly = ymEval.estimatedMonthlyWon;
+    const ymEstTotal = ymEval.estimatedTotalWon;
 
-    if (ymHardPass && hasSubAccount) {
+    if (ymHardPass) {
       ymStatus = "pass";
       ymPill = "신청 가능성 높음";
       ymAmountText =
         rentWon > 0
           ? `예상 월 ${fmtWon(ymEstMonthly)} (최대 ${ym.maxMonths}개월 · 총 ${fmtWon(ymEstTotal)})`
           : `월 최대 ${fmtWon(ym.maxMonthlySupportWon)} (실제 월세 한도 내)`;
-    } else if (ymHardPass && !hasSubAccount) {
-      ymStatus = "warn";
-      ymPill = "청약가입 후 가능";
-      ymAmountText = `청약통장 가입 시 예상 월 ${fmtWon(ymEstMonthly)} 지원 가능`;
     }
 
     // --- 2) 주거급여(임차가구) 진단 ---
