@@ -1,0 +1,198 @@
+/* ==========================================================================
+   MoneyNote CTA Component (Zero-Collision) · 2026-12-15
+   머니노트 랩 6종 웹 툴 공통 CTA. 모든 클래스에 .mn- 접두사를 붙여
+   각 툴의 기존 스타일과 충돌하지 않습니다.
+   1) 기본 테마(뉴트럴 슬레이트) — 밝은 페이지용
+   2) .mn-theme-editorial — 자취생 계산기 허브(딥그린·크림)
+   3) .mn-theme-dark — 야간 팔레트 페이지(혼놀 보드)용
+   ========================================================================== */
+
+.mn-cta-box,
+.mn-cta-box * {
+  box-sizing: border-box;
+  font-family: "Pretendard", "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+.mn-cta-box {
+  --mn-bg: #f8fafc;
+  --mn-border: #e2e8f0;
+  --mn-text: #0f172a;
+  --mn-sub: #475569;
+  --mn-badge-bg: #e0f2fe;
+  --mn-badge-text: #0369a1;
+  --mn-btn-bg: #0f172a;
+  --mn-btn-hover: #1e293b;
+  --mn-btn-text: #ffffff;
+  --mn-card-bg: #ffffff;
+
+  margin: 24px 0 8px;
+  padding: 20px;
+  background: var(--mn-bg);
+  border: 1px solid var(--mn-border);
+  border-radius: 14px;
+  color: var(--mn-text);
+  line-height: 1.5;
+}
+
+/* 자취생 계산기 허브 전용 에디토리얼 테마 */
+.mn-cta-box.mn-theme-editorial {
+  --mn-bg: #f5f1e8;
+  --mn-border: #d9cfb8;
+  --mn-text: #14362b;
+  --mn-sub: #3f574d;
+  --mn-badge-bg: rgba(184, 134, 11, 0.14);
+  --mn-badge-text: #8a6405;
+  --mn-btn-bg: #14362b;
+  --mn-btn-hover: #0e281f;
+  --mn-btn-text: #f5f1e8;
+  --mn-card-bg: #fbf9f4;
+}
+
+/* 야간 팔레트 페이지(혼놀 보드)용 다크 테마 */
+.mn-cta-box.mn-theme-dark {
+  --mn-bg: #14121c;
+  --mn-border: rgba(255, 255, 255, 0.14);
+  --mn-text: #f4efea;
+  --mn-sub: #bcb3b6;
+  --mn-badge-bg: rgba(255, 178, 107, 0.16);
+  --mn-badge-text: #ffb26b;
+  --mn-btn-bg: #ffb26b;
+  --mn-btn-hover: #ff9350;
+  --mn-btn-text: #111019;
+  --mn-card-bg: rgba(255, 255, 255, 0.05);
+}
+
+.mn-cta-badge {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--mn-badge-bg);
+  color: var(--mn-badge-text);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.mn-cta-title {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--mn-text);
+  line-height: 1.42;
+}
+
+.mn-cta-desc {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: var(--mn-sub);
+  word-break: keep-all;
+}
+
+.mn-cta-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mn-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: var(--mn-btn-bg);
+  color: var(--mn-btn-text) !important;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+  transition: background 0.18s ease, transform 0.12s ease;
+}
+
+.mn-cta-btn:hover {
+  background: var(--mn-btn-hover);
+  transform: translateY(-1px);
+}
+
+.mn-cta-sublink {
+  display: inline-block;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mn-sub) !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 4px 0;
+}
+
+.mn-cta-sublink:hover {
+  color: var(--mn-text) !important;
+}
+
+/* 혼놀·진실추천용 내부 크로스링크 2열 카드 */
+.mn-cta-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.mn-cta-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  background: var(--mn-card-bg);
+  border: 1px solid var(--mn-border);
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--mn-text) !important;
+  transition: border-color 0.18s ease, transform 0.12s ease;
+}
+
+.mn-cta-card:hover {
+  border-color: var(--mn-btn-bg);
+  transform: translateY(-1px);
+}
+
+.mn-cta-card-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--mn-badge-text);
+}
+
+.mn-cta-card-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--mn-text);
+}
+
+.mn-cta-card-sub {
+  font-size: 12px;
+  color: var(--mn-sub);
+}
+
+/* 탭형 페이지(자취생 계산기 허브)에서 컨테이너 여백을 그대로 쓰기 위한 래퍼 */
+.mn-cta-wrap {
+  margin: 0 0 8px;
+}
+
+.mn-hidden {
+  display: none !important;
+}
+
+@media (min-width: 640px) {
+  .mn-cta-box {
+    padding: 24px;
+  }
+  .mn-cta-title {
+    font-size: 18px;
+  }
+  .mn-cta-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}

@@ -146,6 +146,21 @@
      ======================================================================== */
   const VALID_TABS = ["jeonse", "support", "alba", "broker", "rentcredit"];
 
+  /* 공통 CTA 분기: 주거(전세·월세, 중개보수) → housing / 월세지원·급여·공제 → budget */
+  const HUB_CTA_MODE = {
+    jeonse: "housing",
+    broker: "housing",
+    support: "budget",
+    alba: "budget",
+    rentcredit: "budget",
+  };
+
+  function syncHubCta(tabName) {
+    if (typeof window.setHubCta === "function") {
+      window.setHubCta(HUB_CTA_MODE[tabName] || "housing");
+    }
+  }
+
   function activateTab(tabName, updateHash = true) {
     const target = VALID_TABS.includes(tabName) ? tabName : "jeonse";
     document.querySelectorAll(".tab-btn").forEach((btn) => {
@@ -155,6 +170,7 @@
     document.querySelectorAll(".tool-panel").forEach((panel) => {
       panel.classList.toggle("is-active", panel.id === `panel-${target}`);
     });
+    syncHubCta(target);
     if (updateHash && window.location.hash !== `#${target}`) {
       try {
         history.replaceState(null, "", `#${target}`);
