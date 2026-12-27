@@ -109,9 +109,9 @@
 
       <h2>5. 오류 제보 및 문의</h2>
       <p>
-        법령 개정 반영 요청, 계산 오류 제보, 신규 기능 제안은 아래 이메일로 보내주시면 확인 후 신속히 반영하겠습니다.
+        법령 개정 반영 요청, 계산 오류 제보, 신규 기능 제안은 GitHub 저장소 이슈로 남겨 주시면 확인 후 신속히 반영하겠습니다.
       </p>
-      <p><strong>이메일:</strong> <span data-doc="email">choibogyu0127@gmail.com</span></p>
+      <p><strong>문의:</strong> <a href="https://github.com/moneynote-lab/moneynote-lab.github.io/issues" target="_blank" rel="noopener">github.com/moneynote-lab/moneynote-lab.github.io/issues</a></p>
     </article>
   </main>
 
@@ -135,7 +135,6 @@
       if (!s) return;
       document.querySelectorAll('[data-doc="year"]').forEach((e) => (e.textContent = s.referenceYear));
       document.querySelectorAll('[data-doc="updated"]').forEach((e) => (e.textContent = s.lastUpdated));
-      document.querySelectorAll('[data-doc="email"]').forEach((e) => (e.textContent = s.contactEmail));
     })();
   </script>
 </body>

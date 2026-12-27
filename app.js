@@ -90,7 +90,7 @@
       "site.referenceYear": String(CFG.site.referenceYear),
       "site.brandName": CFG.site.brandName,
       "site.lastUpdated": CFG.site.lastUpdated,
-      "site.contactEmail": CFG.site.contactEmail,
+      "site.contactUrl": CFG.site.contactUrl,
 
       "jw.annualLimitMan": fmtInt(jw.rentTaxCredit.annualLimitWon / 10000),
       "jw.lowMaxMan": fmtInt(jw.rentTaxCredit.tiers.low.maxSalaryWon / 10000),

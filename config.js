@@ -20,8 +20,8 @@ window.MONEYNOTE_CONFIG = {
     tagline: "전월세·중개보수·월세 세액공제·알바 주휴수당까지, 자취 필수 돈 계산을 3초 만에",
     referenceYear: 2026,
     lastUpdated: "2026-12-14",
-    /** 배포 후 실제 운영 이메일·도메인으로 변경해 주세요 */
-    contactEmail: "choibogyu0127@gmail.com",
+    /** 문의는 GitHub 저장소 이슈로 받습니다 */
+    contactUrl: "https://github.com/moneynote-lab/moneynote-lab.github.io/issues",
     domainUrl: "https://choibogyu-afk.github.io/jachwi-calc-hub",
   },
 
